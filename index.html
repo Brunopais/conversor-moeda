@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Conversor de Moeda</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <main class="app">
+        <section class="card converter">
+            <h1>Conversor de Moeda</h1>
+
+            <label for="valor" class="label">Valor em BRL</label>
+            <input id="valor" type="number" step="0.01" placeholder="Ex: 250" value="100" />
+
+            <p class="label small">Converter para</p>
+            <div class="currencies">
+                <button class="currency-btn" data-currency="USD">
+                    <img src="https://flagcdn.com/w20/us.png" alt="USD"> USD
+                </button>
+                <button class="currency-btn" data-currency="CHF">
+                    <img src="https://flagcdn.com/w20/ch.png" alt="CHF"> CHF
+                </button>
+                <button class="currency-btn" data-currency="CAD">
+                    <img src="https://flagcdn.com/w20/ca.png" alt="CAD"> CAD
+                </button>
+                <button class="currency-btn" data-currency="GBP">
+                    <img src="https://flagcdn.com/w20/gb.png" alt="GBP"> GBP
+                </button>
+                <button class="currency-btn" data-currency="JPY">
+                    <img src="https://flagcdn.com/w20/jp.png" alt="JPY"> JPY
+                </button>
+            </div>
+
+            <button id="converterBtn" class="primary-btn">Converter</button>
+
+            <div id="resultBox" class="result-box">
+                <div id="resultText" class="result-text">—</div>
+                <div id="rateText" class="rate-text">—</div>
+            </div>
+
+            <!-- HISTÓRICO + GRÁFICO (única coluna) -->
+            <div class="history-section">
+                <div class="history-list-box">
+                    <ul id="lista-historico"></ul>
+                </div>
+
+                <div class="chart-box">
+                    <canvas id="historyChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

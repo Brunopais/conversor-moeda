@@ -1,0 +1,272 @@
+:root {
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --glass: rgba(255, 255, 255, 0.75);
+    --primary: #1e4bd8;
+    --accent: #00c6ff;
+    --muted: #667085;
+    --shadow: 0 8px 30px rgba(8, 15, 40, 0.18);
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 110%;
+    margin: 0;
+    font-family: Inter, system-ui, Arial, sans-serif
+}
+
+h1 {
+    text-align: center;
+}
+
+/* fundo: imagem com overlay escuro */
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)), url('/mnt/data/49e9437c-9b30-4da1-a09d-ad75b12c4d80.png') center/cover no-repeat;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    color: #0b1220;
+}
+
+/* layout principal */
+.app {
+    width: 1100px;
+    max-width: 90%;
+    display: block;
+}
+
+/* cartão base */
+.card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(250, 250, 250, 0.9));
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(10, 20, 40, 0.04);
+}
+
+/* conversor (lado esquerdo) */
+.converter h1 {
+    margin: 0 0 14px 0;
+    font-size: 28px;
+    color: #13294b;
+    letter-spacing: -0.5px;
+}
+
+.label {
+    text-align: center;
+    display: block;
+    color: var(--muted);
+    margin-top: 10px;
+    margin-bottom: 8px;
+    font-weight: 600
+}
+
+.small {
+    font-size: 14px
+}
+
+input[type=number] {
+    width: 100%;
+    text-align: center;
+    padding: 14px 16px;
+    border-radius: 20px;
+    border: 1px solid #e6e9ee;
+    font-size: 18px;
+    outline: none;
+    transition: box-shadow .18s, transform .12s;
+    background: transparent;
+
+
+
+}
+
+input[type=number]:focus {
+    box-shadow: 0 6px 18px rgba(30, 75, 216, 0.12);
+    transform: translateY(-1px);
+    text-align: center;
+
+}
+
+/* botões de moeda */
+.currencies {
+    display: flex;
+    justify-content: center;
+    /* 🔥 CENTRALIZA HORIZONTAL */
+    align-items: center;
+    /* 🔥 CENTRALIZA VERTICAL (se tiver várias linhas) */
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0 10px 0;
+    width: 100%;
+    text-align: center;
+}
+
+.currency-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #dde6f2;
+    background: #ffffff;
+    cursor: pointer;
+    font-weight: 600;
+    color: #1f2d3d;
+    transition: transform .15s, box-shadow .15s, background .15s;
+    box-shadow: 0 6px 18px rgba(8, 12, 30, 0.04);
+}
+
+.currency-btn img {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    border-radius: 2px
+}
+
+.currency-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(8, 12, 30, 0.08)
+}
+
+.currency-btn.active {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #fff;
+    border: none;
+    box-shadow: 0 12px 30px rgba(30, 75, 216, 0.2);
+}
+
+/* botão converter (maior e estilizado) */
+.primary-btn {
+    margin-top: 16px;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 14px;
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    background: linear-gradient(135deg, var(--primary), #1461c6);
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    box-shadow: 0 14px 40px rgba(20, 80, 200, 0.18);
+    transition: transform .15s, box-shadow .15s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 18px 48px rgba(20, 80, 200, 0.24)
+}
+
+.primary-btn:active {
+    transform: translateY(0.5px) scale(.995)
+}
+
+/* resultado */
+.result-box {
+    text-align: center;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), #fff);
+    border: 1px solid #eef3ff
+}
+
+.result-text {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0b2a66
+}
+
+.rate-text {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px
+}
+
+
+
+
+#lista-historico {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 350px;
+    overflow: auto
+}
+
+#lista-historico li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), #fff);
+    margin-bottom: 8px;
+    border: 1px solid #eef3ff;
+    font-weight: 600;
+}
+
+#lista-historico li small {
+    color: var(--muted);
+    font-weight: 800
+}
+
+/* responsivo */
+@media (max-width:880px) {
+    .app {
+        grid-template-columns: 1fr;
+        padding: 12px
+    }
+
+    .history {
+        order: 2;
+        margin-top: 12px
+    }
+}
+
+/* Área do histórico (lista + gráfico lado a lado) */
+.history-section {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    /* evita quebrar a tela */
+}
+
+/* Caixa da lista */
+.history-list-box {
+    flex: 1;
+    min-width: 260px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 15px;
+    backdrop-filter: blur(4px);
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+/* Caixa do gráfico */
+.chart-box {
+    flex: 2;
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 15px;
+    backdrop-filter: blur(4px);
+    height: 420px;
+    /* EVITA VAZAR */
+    position: relative;
+}
+
+/* O canvas precisa ocupar corretamente o espaço */
+#historyChart {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
